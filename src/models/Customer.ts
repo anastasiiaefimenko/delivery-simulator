@@ -18,6 +18,6 @@ getPhone():string {
     return this.phone;
 }
 toString(): string {
-return this.name+"текст"+ this.phone+"текст" ;
+return this.name+" "+ this.phone+" " ;
 }
 }
