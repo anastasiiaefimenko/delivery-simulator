@@ -1,16 +1,10 @@
-import { Courier } from "./models/Courier";
+import { OrderItem } from "./models/OrderItem";
 
 try {
-  const ivan = new Courier(1, "Иван Петров");
-  console.log(ivan.toString());
+  const tea = new OrderItem("Чай", 2, 150);
+  console.log(tea.toString());
 
-  ivan.takeOrder();
-  console.log(ivan.toString());
-  ivan.release();
-  console.log(ivan.toString());
-
-  ivan.takeOrder(); 
-  console.log(ivan.toString());
+  const bad = new OrderItem("Кружка", 0, 500);
 } catch (error) {
   if (error instanceof Error) {
     console.log("Ошибка: " + error.message);
