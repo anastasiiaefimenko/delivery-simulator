@@ -1,12 +1,10 @@
-import { OrderItem } from "./models/OrderItem";
+import { OrderStatus, ALLOWED_TRANSITIONS } from "./models/OrderStatus";
 
-try {
-  const tea = new OrderItem("Чай", 2, 150);
-  console.log(tea.toString());
+const current = OrderStatus.CONFIRMED;
+console.log("Текущий статус: " + current);
 
-  const bad = new OrderItem("Кружка", 0, 500);
-} catch (error) {
-  if (error instanceof Error) {
-    console.log("Ошибка: " + error.message);
-  }
-}
+const next = ALLOWED_TRANSITIONS[current];
+console.log("Можно перейти в: " + next.join(", "));
+
+console.log("Можно ли сразу в 'Доставлен'? " + next.includes(OrderStatus.DELIVERED));
+console.log("Можно ли в 'Подтверждён'? " + next.includes(OrderStatus.CONFIRMED));
