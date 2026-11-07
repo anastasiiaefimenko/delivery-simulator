@@ -1,10 +1,17 @@
-import { OrderStatus, ALLOWED_TRANSITIONS } from "./models/OrderStatus";
+import { DeliveryMethod } from "./delivery/DeliveryMethod";
+import { StandardDelivery } from "./delivery/StandardDelivery";
+import { ExpressDelivery } from "./delivery/ExpressDelivery";
+import { PickupDelivery } from "./delivery/PickupDelivery";
 
-const current = OrderStatus.CONFIRMED;
-console.log("Текущий статус: " + current);
+const methods: DeliveryMethod[] = [
+  new StandardDelivery(),
+  new ExpressDelivery(),
+  new PickupDelivery(),
+];
 
-const next = ALLOWED_TRANSITIONS[current];
-console.log("Можно перейти в: " + next.join(", "));
+const itemsTotal = 800;
 
-console.log("Можно ли сразу в 'Доставлен'? " + next.includes(OrderStatus.DELIVERED));
-console.log("Можно ли в 'Подтверждён'? " + next.includes(OrderStatus.CONFIRMED));
+for (const method of methods) {
+  const cost = method.calculateCost(itemsTotal);
+  console.log(`${method.getName()}: ${cost} ₽, срок: ${method.getEstimatedTime()}, курьер нужен: ${method.requiresCourier()}`);
+}
