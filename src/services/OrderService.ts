@@ -50,17 +50,15 @@ export class OrderService {
     }
     throw new Error(`Заказ №${orderId} не найден`);
   }  
-  assignCourier(orderId: number, courierId: number): void {
-    let foundCourier: Courier | null = null;
-    for (const courier of this.couriers) {
-      if (courier.getId() === courierId) {
-        foundCourier = courier;
-      }
+    /** Назначить заказу первого свободного курьера и вернуть его. */
+  assignFreeCourier(orderId: number): Courier {
+    const free = this.getFreeCouriers();
+    if (free.length === 0) {
+      throw new Error("Свободных курьеров нет");
     }
-    if (foundCourier === null) {
-      throw new Error(`Курьер №${courierId} не найден`);
-    }
-    this.getOrder(orderId).assignCourier(foundCourier);
+    const courier = free[0];
+    this.getOrder(orderId).assignCourier(courier);
+    return courier;
   }
     getFreeCouriers(): Courier[] {
     const free: Courier[] = [];

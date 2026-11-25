@@ -13,8 +13,8 @@ private deliveryMethod: DeliveryMethod|null=null;//тоже пока что пу
 private courier:Courier|null=null;
 private status: OrderStatus=OrderStatus.CREATED
 constructor(id: number, customer: Customer, address: string){
-    if (address.trim ()=== ""){
-        throw new Error ("Адресс доставки не может быть пустым ");
+       if (!Order.isValidAddress(address)) {
+      throw new Error("Адрес доставки не может быть пустым");
     }
     this.id =id;
     this.customer=customer;
@@ -98,7 +98,7 @@ getId(): number {
     return ALLOWED_TRANSITIONS[this.status];
   }
 
-  /** Сменить статус с проверкой допустимости перехода. */
+  //Сменить статус 
   changeStatus(newStatus: OrderStatus): void {
     if (!this.getNextStatuses().includes(newStatus)) {
       throw new Error(`Нельзя перейти из статуса "${this.status}" в "${newStatus}"`);
@@ -126,6 +126,10 @@ getId(): number {
     }
 
     this.status = newStatus;
+  }
+   
+  static isValidAddress(address: string): boolean {
+    return address.trim() !== "";
   }
 }
  
