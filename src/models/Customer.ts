@@ -21,3 +21,4 @@ toString(): string {
 return this.name+" "+ this.phone+" " ;
 }
 }
+//данные клиента

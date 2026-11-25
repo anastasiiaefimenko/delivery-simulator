@@ -1,17 +1,23 @@
-import { DeliveryMethod } from "./delivery/DeliveryMethod";
-import { StandardDelivery } from "./delivery/StandardDelivery";
-import { ExpressDelivery } from "./delivery/ExpressDelivery";
-import { PickupDelivery } from "./delivery/PickupDelivery";
+import { Customer } from "./models/Customer";
+import { OrderItem } from "./models/OrderItem";
+import { Order } from "./models/Order";
 
-const methods: DeliveryMethod[] = [
-  new StandardDelivery(),
-  new ExpressDelivery(),
-  new PickupDelivery(),
-];
+try {
+  const anna = new Customer("Анна Иванова", "+79991234567");
+  const order = new Order(1, anna, "ул. Ленина, 5");
 
-const itemsTotal = 800;
+  order.addItem(new OrderItem("Чай", 2, 150));
+  order.addItem(new OrderItem("Кружка", 1, 500));
 
-for (const method of methods) {
-  const cost = method.calculateCost(itemsTotal);
-  console.log(`${method.getName()}: ${cost} ₽, срок: ${method.getEstimatedTime()}, курьер нужен: ${method.requiresCourier()}`);
+  console.log(`Заказ №${order.getId()}, клиент: ${order.getCustomer().getName()}`);
+  console.log(`Статус: ${order.getStatus()}`);
+  for (const item of order.getItems()) {
+    console.log("  " + item.toString());
+  }
+  console.log(`Сумма товаров: ${order.getItemsTotal()} ₽`);
+  console.log(`Итого: ${order.getTotalCost()} ₽`);
+} catch (error) {
+  if (error instanceof Error) {
+    console.log("Ошибка: " + error.message);
+  }
 }
