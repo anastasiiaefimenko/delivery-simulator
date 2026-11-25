@@ -1,31 +1,30 @@
-import { Customer } from "./models/Customer";
-import { Courier } from "./models/Courier";
-import { OrderItem } from "./models/OrderItem";
-import { Order } from "./models/Order";
+import { OrderService } from "./services/OrderService";
 import { OrderStatus } from "./models/OrderStatus";
-import { ExpressDelivery } from "./delivery/ExpressDelivery";
 
 try {
-  const anna = new Customer("Анна Иванова", "+79991234567");
-  const ivan = new Courier(1, "Иван Петров");
-  const order = new Order(1, anna, "ул. Ленина, 5");
+  const service = new OrderService();
 
-  order.addItem(new OrderItem("Чай", 2, 150));
-  order.addItem(new OrderItem("Кружка", 1, 500));
+  console.log("Каталог:");
+  service.getCatalog().forEach((product, i) => {
+    console.log(`${i + 1}. ${product.toString()}`);
+  });
 
-  order.setDeliveryMethod(new ExpressDelivery());
-  console.log(`Доставка: ${order.getDeliveryCost()} ₽, итого: ${order.getTotalCost()} ₽`);
+  const order = service.createOrder("Анна Иванова", "+79991234567", "ул. Ленина, 5");
+  service.addItem(order.getId(), 0, 2); // Чай, 2 шт.
+  service.addItem(order.getId(), 1, 1); // Кружка, 1 шт.
+  service.setDeliveryMethod(order.getId(), 0); // стандартная
 
-  order.assignCourier(ivan);
-  console.log("Курьер: " + ivan.toString());
+  console.log("Свободные курьеры: " + service.getFreeCouriers().length);
+  service.assignCourier(order.getId(), 2);
+  console.log("Свободные курьеры: " + service.getFreeCouriers().length);
 
-  order.changeStatus(OrderStatus.CONFIRMED);
-  order.changeStatus(OrderStatus.IN_DELIVERY);
-  order.changeStatus(OrderStatus.DELIVERED);
-  console.log("Статус: " + order.getStatus());
-  console.log("Курьер после доставки: " + ivan.toString());
+  service.changeStatus(order.getId(), OrderStatus.CONFIRMED);
 
-  order.changeStatus(OrderStatus.CREATED); // недопустимый переход
+  for (const o of service.getAllOrders()) {
+    console.log(`№${o.getId()} | ${o.getCustomer().getName()} | ${o.getStatus()} | итого ${o.getTotalCost()} ₽`);
+  }
+
+  service.getOrder(99); // такого заказа нет
 } catch (error) {
   if (error instanceof Error) {
     console.log("Ошибка: " + error.message);

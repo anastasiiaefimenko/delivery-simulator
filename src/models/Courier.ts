@@ -17,7 +17,7 @@ export class Courier{
     getName():string{
         return this.name;
     }
-    getBusy():boolean{
+    isBusy():boolean{
         return this.busy;
     }
 takeOrder() :void{
